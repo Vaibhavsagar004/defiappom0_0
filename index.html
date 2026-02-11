@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Defi App – Unified DeFi Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #04060f;
+        --panel: rgba(255, 255, 255, 0.05);
+        --card: rgba(255, 255, 255, 0.08);
+        --stroke: rgba(255, 255, 255, 0.14);
+        --text: #e9efff;
+        --muted: #9cb2d4;
+        --accent: #65f5d0;
+        --accent-2: #6f7cff;
+        --orange: #f7b970;
+        --shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+        --radius: 16px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(
+            circle at 15% 20%,
+            rgba(111, 124, 255, 0.16),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 85% 10%,
+            rgba(101, 245, 208, 0.12),
+            transparent 26%
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.02) 0,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px,
+            transparent 120px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.02) 0,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px,
+            transparent 120px
+          );
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 48px 26px 110px;
+        position: relative;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        background: var(--panel);
+        border: 1px solid var(--stroke);
+        border-radius: 14px;
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 18px;
+        z-index: 5;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(130deg, var(--accent), var(--accent-2));
+        display: grid;
+        place-items: center;
+        color: #02050a;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand-name {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      nav a {
+        color: var(--muted);
+        font-weight: 500;
+        padding: 8px 10px;
+        border-radius: 10px;
+        transition:
+          color 120ms ease,
+          background 120ms ease;
+      }
+      nav a:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .cta-small {
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: linear-gradient(120deg, var(--accent), var(--accent-2));
+        color: #05070f;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        box-shadow: var(--shadow);
+        border: none;
+        cursor: pointer;
+      }
+      .hero {
+        margin: 72px 0 56px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 36px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid var(--stroke);
+        color: var(--accent);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: 52px;
+        line-height: 1.05;
+        margin: 18px 0 16px;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.75;
+        margin: 0 0 28px;
+        max-width: 620px;
+      }
+      .cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .btn {
+        padding: 15px 18px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease,
+          border 150ms ease,
+          background 150ms ease;
+        box-shadow: var(--shadow);
+      }
+      .btn.primary {
+        background: linear-gradient(125deg, var(--accent), var(--accent-2));
+        color: #041019;
+      }
+      .btn.secondary {
+        background: var(--panel);
+        border: 1px solid var(--stroke);
+        color: var(--text);
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 22px 40px rgba(0, 0, 0, 0.38);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+      }
+      .metric {
+        padding: 14px;
+        border-radius: var(--radius);
+        background: var(--card);
+        border: 1px solid var(--stroke);
+        box-shadow: var(--shadow);
+      }
+      .metric .label {
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .metric .value {
+        font-size: 24px;
+        font-weight: 700;
+        font-family: "Sora", sans-serif;
+        margin-top: 6px;
+      }
+      .muted {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .card-title {
+        font-weight: 700;
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+      }
+      .panel {
+        background: linear-gradient(
+          145deg,
+          rgba(101, 245, 208, 0.08),
+          rgba(111, 124, 255, 0.08)
+        );
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+      .panel::after {
+        content: "";
+        position: absolute;
+        inset: -40% 20% auto auto;
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(
+          circle,
+          rgba(101, 245, 208, 0.2),
+          transparent 60%
+        );
+        filter: blur(24px);
+        pointer-events: none;
+      }
+      .steps {
+        display: grid;
+        gap: 12px;
+        margin: 14px 0;
+      }
+      .step {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--stroke);
+      }
+      .step .bubble {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(130deg, var(--accent), var(--accent-2));
+        color: #05070f;
+        font-weight: 800;
+        box-shadow: var(--shadow);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .card {
+        padding: 18px;
+        border-radius: var(--radius);
+        background: var(--card);
+        border: 1px solid var(--stroke);
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .card .tag {
+        color: var(--accent);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .card h3 {
+        margin: 8px 0 8px;
+        font-family: "Sora", sans-serif;
+        font-size: 20px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .pill-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .chip {
+        padding: 9px 12px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid var(--stroke);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .section {
+        margin-top: 68px;
+      }
+      .section h2 {
+        font-family: "Sora", sans-serif;
+        font-size: 32px;
+        margin: 8px 0 12px;
+        letter-spacing: -0.01em;
+      }
+      .section .intro {
+        color: var(--muted);
+        line-height: 1.65;
+        max-width: 720px;
+      }
+      .ribbon {
+        margin-top: 64px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        border: 1px solid var(--stroke);
+        background: linear-gradient(
+          120deg,
+          rgba(101, 245, 208, 0.16),
+          rgba(111, 124, 255, 0.16)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        box-shadow: var(--shadow);
+      }
+      .ribbon strong {
+        font-family: "Sora", sans-serif;
+        font-size: 18px;
+      }
+      footer {
+        margin-top: 70px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .badge-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .badge {
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--stroke);
+        background: var(--panel);
+        color: var(--text);
+        font-weight: 600;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        display: inline-block;
+      }
+      @media (max-width: 1100px) {
+        .wrap {
+          padding: 40px 22px 90px;
+        }
+        h1 {
+          font-size: 46px;
+        }
+      }
+      @media (max-width: 960px) {
+        header {
+          position: static;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 40px;
+        }
+        .lead {
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 760px) {
+        header {
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 12px 14px;
+        }
+        .brand {
+          width: 100%;
+          justify-content: space-between;
+        }
+        nav {
+          width: 100%;
+          gap: 10px;
+          overflow-x: auto;
+          padding-bottom: 6px;
+        }
+        nav::-webkit-scrollbar {
+          display: none;
+        }
+        .cta-small {
+          width: 100%;
+          text-align: center;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        .lead {
+          font-size: 16px;
+        }
+        .metrics {
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .panel,
+        .card,
+        .ribbon {
+          border-radius: 14px;
+        }
+        .ribbon {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 520px) {
+        .wrap {
+          padding: 32px 18px 80px;
+        }
+        .badge-row,
+        .pill-row {
+          gap: 8px;
+        }
+        .step {
+          align-items: flex-start;
+        }
+        .step .bubble {
+          flex-shrink: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="brand-mark">DA</div>
+          <div class="brand-name">Defi App</div>
+        </div>
+        <nav>
+          <a href="#product">Product</a>
+          <a href="#trust">Security</a>
+          <a href="#networks">Networks</a>
+          <a
+            href="https://docs.defi.app/knowledge-base/"
+            target="_blank"
+            rel="noopener"
+            >Docs</a
+          >
+        </nav>
+        <a
+          class="cta-small"
+          href="https://app.defi.app"
+          target="_blank"
+          rel="noopener"
+          >Launch App</a
+        >
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Gasless • Cross-chain • Self-custody</div>
+          <h1>
+            Enterprise-grade DeFi rails for swaps, perps, and yield — on EVM +
+            Solana.
+          </h1>
+          <p class="lead">
+            Defi App abstracts wallets, gas, and bridging so customers trade and
+            earn in seconds. Sponsored gas, unified key management, and audited
+            execution make it safe for teams and effortless for users.
+          </p>
+          <div class="cta">
+            <a
+              class="btn primary"
+              href="https://app.defi.app"
+              target="_blank"
+              rel="noopener"
+              >Open the App</a
+            >
+            <a
+              class="btn secondary"
+              href="https://docs.defi.app/knowledge-base/"
+              target="_blank"
+              rel="noopener"
+              >Read the Docs</a
+            >
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <div class="label">24h volume</div>
+              <div class="value">$182M</div>
+            </div>
+            <div class="metric">
+              <div class="label">Avg success rate</div>
+              <div class="value">99.3%</div>
+            </div>
+            <div class="metric">
+              <div class="label">Chains live</div>
+              <div class="value">6 networks</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div
+            class="eyebrow"
+            style="margin-bottom: 12px; background: rgba(255, 255, 255, 0.08)"
+          >
+            How it works
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="bubble">1</div>
+              <div>
+                <div class="card-title">Create or connect unified wallet</div>
+                <div class="muted">
+                  EVM + Solana provisioned instantly; no seed phrase export
+                  needed.
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="bubble">2</div>
+              <div>
+                <div class="card-title">Fund in crypto or fiat</div>
+                <div class="muted">
+                  On-ramp, bridge, or deposit from exchanges; routing is
+                  automated.
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="bubble">3</div>
+              <div>
+                <div class="card-title">Swap, trade perps, or deploy yield</div>
+                <div class="muted">
+                  Sponsored gas covers network fees; isolated margin keeps risk
+                  contained.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="badge-row" style="margin-top: 16px">
+            <span class="badge"
+              ><span class="dot"></span> SOC2-ready controls</span
+            >
+            <span class="badge"
+              ><span class="dot"></span> Contract audits published</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="product" class="section">
+        <h2>Product suite built for conversion</h2>
+        <p class="intro">
+          One interface to onboard, swap, lever up, and earn. Gas is sponsored,
+          wallets stay yours, and routing is optimized automatically.
+        </p>
+        <div class="cards">
+          <div class="card">
+            <div class="tag">Swap</div>
+            <h3>Cross-chain swaps without the mess</h3>
+            <p>
+              Route across bridges and DEXs behind the scenes so customers never
+              juggle gas tokens, RPCs, or approvals.
+            </p>
+          </div>
+          <div class="card">
+            <div class="tag">Perpetuals</div>
+            <h3>100x isolated perps</h3>
+            <p>
+              Trade crypto and US stock perps with multiple collateral types;
+              isolated margin protects capital if a single position moves
+              against you.
+            </p>
+          </div>
+          <div class="card">
+            <div class="tag">Earn</div>
+            <h3>Curated yield strategies</h3>
+            <p>
+              Deploy into vetted vaults and LP opportunities with unified
+              reporting and risk notes from the knowledge base.
+            </p>
+          </div>
+          <div class="card">
+            <div class="tag">Battle Royale</div>
+            <h3>PNL-based competitions</h3>
+            <p>
+              Seasonal leaderboards with reward pools and $HOME incentives keep
+              power users engaged and retained.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="trust" class="section">
+        <h2>Security & reliability</h2>
+        <p class="intro">
+          Self-custody first, with contracts reviewed and real-time monitoring
+          baked in.
+        </p>
+        <div class="cards">
+          <div class="card">
+            <div class="tag">Gasless</div>
+            <h3>Sponsored execution</h3>
+            <p>
+              Users transact without holding native gas; execution fees are
+              handled by the platform and surfaced transparently.
+            </p>
+          </div>
+          <div class="card">
+            <div class="tag">Custody</div>
+            <h3>Keys stay with users</h3>
+            <p>
+              Unified wallets mean no pooled custody. Customers own assets;
+              platform orchestrates routing only.
+            </p>
+          </div>
+          <div class="card">
+            <div class="tag">Audit</div>
+            <h3>Audits + monitoring</h3>
+            <p>
+              Independent audits published in the knowledge base with ongoing
+              on-chain monitors to flag anomalies.
+            </p>
+          </div>
+        </div>
+        <div class="badge-row" style="margin-top: 16px">
+          <span class="badge"
+            ><span class="dot"></span> 24/7 failover routing</span
+          >
+          <span class="badge"
+            ><span class="dot"></span> Enterprise support SLA</span
+          >
+          <span class="badge"
+            ><span class="dot"></span> Governance transparent via docs</span
+          >
+        </div>
+      </section>
+
+      <section id="networks" class="section">
+        <h2>Ready where your users are</h2>
+        <p class="intro">
+          Multi-chain by default, with more networks added via the knowledge
+          base rollout schedule.
+        </p>
+        <div class="pill-row">
+          <span class="chip">Ethereum</span>
+          <span class="chip">Arbitrum</span>
+          <span class="chip">BNB Chain</span>
+          <span class="chip">Base</span>
+          <span class="chip">Solana</span>
+          <span class="chip">Sonic</span>
+        </div>
+        <div class="badge-row" style="margin-top: 18px">
+          <span class="badge"
+            ><span class="dot"></span> Auto-bridge routing</span
+          >
+          <span class="badge"
+            ><span class="dot"></span> Token coverage synced to docs</span
+          >
+          <span class="badge"><span class="dot"></span> SLA-backed uptime</span>
+        </div>
+      </section>
+
+      <div class="ribbon">
+        <div>
+          <strong>Need deeper specifics?</strong>
+          <div style="color: var(--muted); margin-top: 4px">
+            Jump into the official knowledge base for audits, governance, and
+            integration guides.
+          </div>
+        </div>
+        <a
+          class="btn primary"
+          href="https://docs.defi.app/knowledge-base/"
+          target="_blank"
+          rel="noopener"
+          >Open Knowledge Base</a
+        >
+      </div>
+
+      <footer>© om0_0 • Gasless • Cross-chain • Self-custody</footer>
+    </div>
+  </body>
+</html>
